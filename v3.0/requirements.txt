@@ -1,0 +1,12 @@
+numpy
+pandas
+scipy
+scikit-learn
+cvxpy
+scs
+cvxopt
+matplotlib
+seaborn
+requests
+urllib3
+google-api-python-client
