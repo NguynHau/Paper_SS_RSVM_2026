@@ -1,4 +1,4 @@
-# Dynamic Safe Screening for Robust Support Vector Machines
+# Gap Safe Screening Rules for Fast Training of Robust Support Vector Machines under Feature Noise
 
 This repository contains the source code, experimental implementations,
 results, statistical analyses, and figures associated with the study of
