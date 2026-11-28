@@ -117,7 +117,6 @@ Version 2.0, it adds:
 | Cold-start & Warm-start | Original experiments | Yes | Yes |
 | Main Benchmark Runs | Exploratory | 4,320 | 4,320 |
 | Normalized $\rho$-Sweep | No | No | Yes (1,080 runs) |
-| Duality-Gap Telemetry | No | No | Yes (`GAP_N`, `Gap_Delta`) |
 | Statistical Analysis | Original analysis | Paired Wilcoxon + TOST | Paired Wilcoxon + TOST |
 | Predictive Equivalence | No | Yes | Yes (100.0% across 72 groups) |
 | Stored CSV Results | Limited | Complete | Complete + $\rho$-Sweep |
