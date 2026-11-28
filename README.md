@@ -2,277 +2,172 @@
 
 This repository contains the source code, experimental implementations,
 results, statistical analyses, and figures associated with the study of
-Safe Screening for Robust Support Vector Machines (R-SVM).
+**Dynamic Safe Screening for Robust Support Vector Machines (SS-RSVM)**.
 
-Two versions of the computational study are preserved in this repository:
+Three versions of the computational study are preserved in this repository:
 
-- Version 1.0: Original implementation and experiments.
-- Version 2.0: Revised implementation, expanded experiments, updated
-  statistical analyses, and results corresponding to the revised paper.
+- **Version 1.0**: Original implementation and exploratory experiments (Breast Cancer, Spambase).
+- **Version 2.0**: Revised implementation, expanded multi-dataset/multi-solver benchmark (`4,320` runs), and TOST equivalence analyses.
+- **Version 3.0**: Latest study with DPP-cached formulations, duality-gap tracking, updated iteration ceilings, and the **normalized uncertainty-radius sweep** ($\rho = t \cdot \rho_{\text{crit}}$, `1,080` additional runs).
 
-Both versions are preserved to support transparency, historical reference,
-and reproducibility.
+All versions are preserved to support transparency, historical reference,
+and full reproducibility.
 
 ---
 
 ## Repository Structure
-```
-Paper_SS-RSVM/
+
+```text
+Paper_SS_RSVM_2026/
 │
 ├── v1.0/
-│   │
-│   ├── images/
-│   │   └── Figures from the original experiments.
-│   │
+│   ├── images/                     # Original figures (Breast Cancer, Spambase)
 │   ├── src/
-│   │   ├── notebooks/
-│   │   │   ├── SS_RSVM_breast_cancer.ipynb
-│   │   │   ├── SS_RSVM_spambase_email.ipynb
-│   │   │   └── SS_RSVM_n_times.ipynb
-│   │   │
-│   │   └── python/
-│   │       ├── ss_rsvm_breast_cancer.py
-│   │       └── ss_rsvm_spambase_email.py
-│   │
-│   └── README.md
-│       └── Documentation for Version 1.0.
+│   │   ├── notebooks/              # Original Colab/Jupyter notebooks
+│   │   └── python/                 # Standalone Python scripts
+│   ├── requirements.txt
+│   └── README.md                   # Documentation for Version 1.0
 │
 ├── v2.0/
-│   │
-│   ├── Paper_SS-RSVM_final.ipynb
-│   │   └── Final implementation and complete experimental pipeline.
-│   │
+│   ├── Paper_SS-RSVM_final.ipynb   # Version 2.0 experimental pipeline
+│   ├── results/                    # 4,320-run CSV results & TOST summaries
+│   ├── figures/                    # Version 2.0 PDF figures
+│   ├── requirements.txt
+│   └── README.md                   # Documentation for Version 2.0
+│
+├── v3.0/
+│   ├── Paper_SS_RSVM_final.ipynb   # Latest pipeline (main benchmark + rho sweep)
 │   ├── results/
 │   │   ├── master_results.csv
 │   │   ├── fastness_results.csv
 │   │   ├── objective_accuracy_results.csv
-│   │   └── objective_accuracy_results_summary.csv
-│   │
+│   │   ├── objective_accuracy_results_summary.csv
+│   │   ├── rho_sweep_results.csv
+│   │   ├── rho_sweep_summary.csv
+│   │   ├── rho_sweep_fastness_results.csv
+│   │   └── rho_sweep_metrics_summary.csv
 │   ├── figures/
 │   │   ├── performance_analysis.pdf
 │   │   ├── objective_difference.pdf
 │   │   ├── accuracy_difference.pdf
-│   │   ├── auc_difference.pdf
-│   │   └── f1_difference.pdf
-│   │
+│   │   ├── rho_sweep_performance.pdf
+│   │   └── combined_rho_sweep_analysis.pdf
 │   ├── requirements.txt
-│   └── README.md
-│       └── Documentation for Version 2.0.
+│   └── README.md                   # Documentation for Version 3.0
 │
-├── README.md
-│   └── Overview of the complete repository.
-│
-├── LICENSE
-│   └── Repository license.
-│
-└── .gitignore
-    └── Ignored files and directories.
+├── README.md                       # Overview of the complete repository
+├── LICENSE                         # Repository license
+└── .gitignore                      # Ignored files and directories
 ```
+
 ---
 
 # Version 1.0
 
-Version 1.0 preserves the original SS-RSVM implementation and
-experimental study.
+Version 1.0 preserves the original SS-RSVM implementation and exploratory
+experimental study on the **Breast Cancer** and **Spambase** datasets,
+evaluating screening rates, computational time, and repeated-run behavior.
 
-The original experiments focus on the Breast Cancer and Spambase
-datasets and include experiments for evaluating screening rates,
-computational time, and repeated-run performance.
-
-The main materials are located in:
-
-    v1.0/
-
-The Version 1.0 documentation is available in:
-
-    v1.0/README.md
-
-Version 1.0 is retained for historical reference and reproducibility of
-the original experiments.
+- Directory: `v1.0/`
+- Documentation: [`v1.0/README.md`](v1.0/README.md)
 
 ---
 
 # Version 2.0
 
-Version 2.0 contains the revised implementation and experimental study
-corresponding to the revised paper.
+Version 2.0 contains the revised experimental study across `svmguide1`,
+`phishing`, and `ijcnn1` with `SCS` and `CVXOPT`, cold/warm starts, multiple
+regularization ($C$) and uncertainty ($\rho$) settings, paired Wilcoxon tests,
+and TOST predictive equivalence analyses.
 
-The updated study includes:
+- Directory: `v2.0/`
+- Documentation: [`v2.0/README.md`](v2.0/README.md)
 
-- Robust Support Vector Machine (R-SVM)
-- Dynamic Safe Screening
-- Multiple benchmark datasets
-- Multiple optimization solvers
-- Cold-start and warm-start initialization
-- Multiple regularization parameters
-- Multiple uncertainty-radius settings
-- Computational-efficiency evaluation
-- Predictive-performance evaluation
-- Paired statistical analyses
-- Predictive-equivalence analysis
-- Reproducible experimental result files
-- Generated figures
+---
 
-The main materials are located in:
+# Version 3.0 (Primary / Latest)
 
-    v2.0/
+Version 3.0 is the current primary version of the repository. Building upon
+Version 2.0, it adds:
 
-The Version 2.0 documentation is available in:
+- DPP-cached CVXPY problem construction (`_PROBLEM_CACHE`) and higher solver
+  iteration limits (`max_iters = 20,000`)
+- Explicit normalized duality-gap recording (`Baseline_GAP_N`, `Screening_GAP_N`,
+  `Gap_Delta`)
+- Full **Normalized Uncertainty-Radius Sweep** ($\rho = t \cdot \rho_{\text{crit}}$
+  for $t \in \{0.0, 0.1, 0.3, 0.5, 0.7, 0.9\}$) across `svmguide1`, `phishing`,
+  and `ijcnn1` (`1,080` paired runs)
+- Updated statistical summaries (`72/72 = 100.0%` TOST equivalence across
+  Objective, Accuracy, AUC, and F1) and combined sweep figures
 
-    v2.0/README.md
-
-For the revised paper and current experimental results, Version 2.0
-should be considered the primary version of the repository.
+- Directory: `v3.0/`
+- Documentation: [`v3.0/README.md`](v3.0/README.md)
 
 ---
 
 # Version Comparison
 
-| Feature | Version 1.0 | Version 2.0 |
-|:--|:--|:--|
-| Purpose | Original study | Revised study |
-| R-SVM | Yes | Yes |
-| Safe Screening | Yes | Dynamic Safe Screening |
-| Datasets | Breast Cancer, Spambase | svmguide1, phishing, ijcnn1 |
-| Solvers | Original implementation | SCS, CVXOPT |
-| Cold-start | Original experiments | Yes |
-| Warm-start | Original experiments | Yes |
-| Statistical analysis | Original analysis | Updated analysis |
-| Predictive equivalence | No | Yes |
-| Stored experimental results | Limited | Complete |
-| Generated figures | Yes | Yes |
-| Final revised study | No | Yes |
+| Feature | Version 1.0 | Version 2.0 | Version 3.0 |
+|:--|:--|:--|:--|
+| Purpose | Original study | Revised study | Final extended study |
+| R-SVM | Yes | Yes | Yes (DPP-cached) |
+| Safe Screening | Yes | Dynamic Safe Screening | Dynamic Safe Screening |
+| Datasets | Breast Cancer, Spambase | `svmguide1`, `phishing`, `ijcnn1` | `svmguide1`, `phishing`, `ijcnn1` |
+| Solvers | SCS | SCS, CVXOPT | SCS, CVXOPT |
+| Cold-start & Warm-start | Original experiments | Yes | Yes |
+| Main Benchmark Runs | Exploratory | 4,320 | 4,320 |
+| Normalized $\rho$-Sweep | No | No | Yes (1,080 runs) |
+| Duality-Gap Telemetry | No | No | Yes (`GAP_N`, `Gap_Delta`) |
+| Statistical Analysis | Original analysis | Paired Wilcoxon + TOST | Paired Wilcoxon + TOST |
+| Predictive Equivalence | No | Yes | Yes (100.0% across 72 groups) |
+| Stored CSV Results | Limited | Complete | Complete + $\rho$-Sweep |
+| Generated Figures | Yes | Yes | Yes + Combined Sweep |
+| Current Primary Version | No | No | **Yes** |
 
 ---
 
 # Reproducibility
 
-The repository distinguishes between two levels of reproducibility.
+- **Version 1.0**: Follow [`v1.0/README.md`](v1.0/README.md) and install `v1.0/requirements.txt`.
+- **Version 2.0**: Follow [`v2.0/README.md`](v2.0/README.md) and install `v2.0/requirements.txt`.
+- **Version 3.0 (Recommended)**: Follow [`v3.0/README.md`](v3.0/README.md) and install `v3.0/requirements.txt`.
 
-## Reproducing Version 1.0
-
-See:
-
-    v1.0/README.md
-
-The original notebooks and Python implementations are provided under
-`v1.0/src/`.
-
-## Reproducing Version 2.0
-
-See:
-
-    v2.0/README.md
-
-Version 2.0 provides the processed experimental results required to
-reproduce the reported statistical analyses and figures without
-rerunning the complete optimization benchmark.
-
-The main stored result files are:
-
-    v2.0/results/master_results.csv
-    v2.0/results/fastness_results.csv
-    v2.0/results/objective_accuracy_results.csv
-    v2.0/results/objective_accuracy_results_summary.csv
-
-The final notebook is:
-
-    v2.0/code/Paper_SS-RSVM_final.ipynb
-
-Users who wish to independently reproduce the raw optimization
-experiments can rerun the complete experimental pipeline from the
-Version 2.0 notebook.
+The CSV files stored under `v3.0/results/` (and `v2.0/results/`) allow all
+reported tables, statistical tests, and publication figures to be reproduced
+directly without re-running the multi-hour optimization suite.
 
 ---
 
 # Getting Started
 
-## Version 1.0
+```bash
+# Navigate to Version 3.0
+cd v3.0
+pip install -r requirements.txt
+```
 
-Navigate to:
-
-    v1.0/
-
-Then follow the instructions in:
-
-    v1.0/README.md
-
-## Version 2.0
-
-Navigate to:
-
-    v2.0/
-
-Then follow the instructions in:
-
-    v2.0/README.md
-
----
-
-# Requirements
-
-The required Python dependencies for Version 2.0 are provided in:
-
-    v2.0/requirements.txt
-
-Version 1.0 contains its original implementation and experimental
-requirements as documented in:
-
-    v1.0/README.md
+Then open `v3.0/Paper_SS_RSVM_final.ipynb` in Jupyter or Google Colab.
 
 ---
 
 # Computational Environment
 
-The Version 2.0 experiments were conducted using Google Colab with a
-Python CPU runtime.
+The Version 2.0 and Version 3.0 benchmarks were executed on Google Colab
+(Python CPU runtime, ~12.7 GB RAM) and verified locally on:
 
-The experimental runtime provided approximately 12.7 GB of available
-RAM.
-
-The experiments were also developed and tested on a system equipped
-with:
-
-- CPU: Intel Core i5-12500H
-- CPU frequency: 2.50 GHz
+- CPU: Intel Core i5-12500H (2.50 GHz)
 - RAM: 8 GB
-
-Further details are provided in:
-
-    v2.0/README.md
-
----
-
-# Code and Results
-
-The repository is organized so that the original and revised
-experimental studies remain separately identifiable.
-
-The original implementation is preserved under:
-
-    v1.0/
-
-The revised implementation and complete stored experimental results are
-provided under:
-
-    v2.0/
-
-This organization prevents the revised implementation from overwriting
-the original experimental record.
 
 ---
 
 # Citation
 
-If you use the implementation, experimental results, or figures from
-this repository, please cite the corresponding paper.
-
-The final bibliographic information will be added after publication.
+If you use the implementation, experimental results, or figures from this
+repository, please cite the corresponding paper. Bibliographic details will be
+updated upon publication.
 
 ---
 
 # License
 
-This repository is distributed under the license specified in:
-
-    LICENSE
+This repository is distributed under the license specified in [`LICENSE`](LICENSE).
